@@ -71,6 +71,16 @@ namespace SantaWorkshop.Models
             HoursLeft -= 1;
             return true;
         }
+        public bool MixPaint()
+        {
+            if (HoursLeft == 0)
+            {
+                return false;
+            }
+            Paint ++;
+            HoursLeft -= 1;
+            return true;
+        }
 
         public int GetWoodCost(ToyType toy)
         {

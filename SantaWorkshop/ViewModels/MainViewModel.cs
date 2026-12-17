@@ -16,7 +16,7 @@ namespace SantaWorkshop.ViewModels
         {
             get { return _workshop.Wood; }
         }
-
+        
         public int Paint
         {
             get { return _workshop.Paint; }
@@ -58,6 +58,7 @@ namespace SantaWorkshop.ViewModels
         }
 
         public RelayCommand GatherWoodCommand { get; }
+        public RelayCommand MixPaintCommand { get; }
 
         public MainViewModel()
         {
@@ -68,6 +69,8 @@ namespace SantaWorkshop.ViewModels
             FillRecipes();
 
             GatherWoodCommand = new RelayCommand(GatherWood);
+            MixPaintCommand = new RelayCommand(MixPaint);
+            
 
             StatusText = "Welcome to Santa's workshop!";
             Refresh();
@@ -84,6 +87,19 @@ namespace SantaWorkshop.ViewModels
                 StatusText = "The day is over, no hours left.";
             }
             Refresh();
+        }
+        private void MixPaint()
+        {
+            if (_workshop.MixPaint())
+            {
+                StatusText = "You succesfully mixed colors!";
+            }
+            else
+            {
+                StatusText = "Day is over, you can't mix colors!";
+            }
+            Refresh();
+
         }
 
         private void FillRecipes()
