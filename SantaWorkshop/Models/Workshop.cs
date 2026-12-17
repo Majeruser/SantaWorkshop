@@ -60,6 +60,8 @@ namespace SantaWorkshop.Models
             AddRandomOrder();
             AddRandomOrder();
         }
+
+
         public bool Build(ToyType toy)
         {
             if (CanBuild(toy))
